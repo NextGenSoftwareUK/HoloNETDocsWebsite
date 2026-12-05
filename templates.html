@@ -357,7 +357,7 @@ conductor you run on your computer (or on a server) instead when the libraries a
 </table></div>
 <p>The options choose the NuGet package for you, so you never have to work out which one to add. For example <code>--HoloNET orm --Conductor embedded --HolochainVersion 0.7.1</code>
 references <code>NextGenSoftware.Holochain.HoloNET.ORM.Embedded.Holochain071</code>. The ORM, HyperNET and API packages build on the Client, so you get the Client with them.
-See <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/packages">Packages</a> for the whole list.</p>
+See <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/packages.md">Packages</a> for the whole list.</p>
 <h2 id="the-four-libraries">The four libraries</h2>
 <p>All the HoloNET code in your new app is in one file, <strong><code>HoloNETDemo.cs</code></strong>. The screen, page or endpoint only calls <code>HoloNETDemo.RunAsync()</code> and shows the text it returns,
 so you can read the HoloNET code on its own and replace it with yours.</p>
@@ -371,7 +371,7 @@ int visits = (await HoloNETAPI.LoadDataAsync&lt;int&gt;(&quot;visits&quot;)).Res
 
 await HoloNETAPI.SaveSharedDataAsync(&quot;leaderboard&quot;, &quot;ada&quot;, &quot;9001&quot;);   // shared with every agent in the app
 </pre></div>
-<p>Every call returns an <code>OASISResult</code> with <code>IsSuccess</code>, <code>Result</code> and <code>Message</code>; nothing throws. Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/api-guide">HoloNET API</a>.</p>
+<p>Every call returns an <code>OASISResult</code> with <code>IsSuccess</code>, <code>Result</code> and <code>Message</code>; nothing throws. Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/api-guide.md">HoloNET API</a>.</p>
 <h3 id="-holonet-client-full-control"><code>--HoloNET client</code>: full control</h3>
 <p>Connect to the conductor, install your own hApp, make zome calls and receive signals.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-lang">csharp</span><button class="copy-btn">Copy</button></div><pre>var admin = new HoloNETClientAdmin(dna);
@@ -379,7 +379,7 @@ await admin.ConnectAsync(&quot;ws://localhost:7777&quot;);
 var installed = await admin.InstallEnableSignAttachAndConnectToHappAsync(appId, &quot;my.happ&quot;, &quot;my-role&quot;);
 var result = await installed.HoloNETClientAppAgent.CallZomeFunctionAsync(&quot;my_zome&quot;, &quot;my_function&quot;, new { name = &quot;Ada&quot; });
 </pre></div>
-<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/client-guide">HoloNET Client</a>.</p>
+<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/client-guide.md">HoloNET Client</a>.</p>
 <h3 id="-holonet-orm-your-own-classes"><code>--HoloNET orm</code>: your own classes</h3>
 <p>Save, load, change and delete your own C# classes. HoloNET tracks the changes and keeps the hashes.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-lang">csharp</span><button class="copy-btn">Copy</button></div><pre>var ada = new Avatar(client) { Username = &quot;ada&quot;, FirstName = &quot;Ada&quot; };
@@ -388,7 +388,7 @@ ada.FirstName = &quot;Grace&quot;;                  // HoloNET notices the chang
 await ada.SaveAsync();                    // updates it
 await ada.DeleteAsync();
 </pre></div>
-<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/orm-guide">HoloNET ORM</a>.</p>
+<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/orm-guide.md">HoloNET ORM</a>.</p>
 <h3 id="-holonet-hypernet-players-talking-to-each-other"><code>--HoloNET hypernet</code>: players talking to each other</h3>
 <p>Real-time messaging between players: zones, area of interest, reliable messages.</p>
 <div class="code-block"><div class="code-block-header"><span class="code-lang">csharp</span><button class="copy-btn">Copy</button></div><pre>var session = new HyperNETSession(client, &quot;forest&quot;, &quot;Alice&quot;, new HyperNETOptions());
@@ -396,7 +396,7 @@ session.OnMessage += (s, e) =&gt; Console.WriteLine($&quot;{e.From.PlayerName}: 
 await session.JoinAsync();
 await session.SendAsync(&quot;chat&quot;, Encoding.UTF8.GetBytes(&quot;hello&quot;), HyperNETTarget.Zone);
 </pre></div>
-<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/hypernet-guide">HoloNET HyperNET</a>.</p>
+<p>Guide: <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/hypernet-guide.md">HoloNET HyperNET</a>.</p>
 <h2 id="running-a-new-app">Running a new app</h2>
 <p>On Windows, with a bundled conductor (the default), just run it: <code>dotnet run</code>, or press F5 in your IDE. HoloNET starts Holochain when the app starts and stops it when the app ends.</p>
 <p>With an external conductor, start one first. Each template includes the scripts:</p>
@@ -408,7 +408,7 @@ await session.SendAsync(&quot;chat&quot;, Encoding.UTF8.GetBytes(&quot;hello&quo
 <h2 id="which-happ-does-it-use">Which hApp does it use?</h2>
 <p>The demos install the OASIS hApp (<code>oasis.happ</code>), which has avatar entries, collections, a per-key data store (what the API uses) and HyperNET's functions.
 The HoloNET API package copies it next to your app. To use your own hApp, set <code>HoloNETDemo.HappPath</code> to your <code>.happ</code> and change the zome and function names in <code>HoloNETDemo.cs</code>.
-You can generate a hApp from your C# classes: see <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/star-happ-generation">Generating hApps</a>.</p>
+You can generate a hApp from your C# classes: see <a href="https://github.com/holochain-open-dev/holochain-client-csharp/blob/main/docs/star-happ-generation.md">Generating hApps</a>.</p>
 <h2 id="running-on-mobile-and-in-the-browser">Running on mobile and in the browser</h2>
 <p>Browsers can't run a Holochain conductor, so the Blazor WebAssembly template always connects to one you run. Phones can, and the Android templates use that.</p>
 <p><strong>Android (<code>holonet-android</code>, <code>holonet-maui</code>, <code>holonet-maui-blazor</code>, <code>holonet-uno</code>).</strong> On Android the app starts the Holochain runtime on the phone, the same way Our World does through the OASIS Edge runtime:</p>
