@@ -200,7 +200,7 @@ await client.WaitTillReadyForZomeCallsAsync();
 <h2 id="signals">Signals</h2>
 <ul>
 <li><strong>Emitted signals.</strong> When your zome calls <code>emit_signal</code>, <code>client.OnSignalCallBack</code> fires. <code>e.RawSignalData.Data</code> holds the raw MessagePack bytes, and the decoded forms are on the event args.</li>
-<li><strong>Remote signals between agents.</strong> These use <code>send_remote_signal</code> and <code>recv_remote_signal</code> in your zome. The OASIS hApp's <code>hypernet_*</code> functions are a ready-made example: <a href="/hypernet-guide">HyperNET</a> and <a href="/api-guide#direct-messages">HoloNET API signals</a> are built on them.</li>
+<li><strong>Remote signals between agents.</strong> These use <code>send_remote_signal</code> and <code>recv_remote_signal</code> in your zome. The OASIS hApp's <code>hypernet_*</code> functions are a ready-made example: <a href="/hypernet-guide">HyperNET</a> and <a href="/api-guide#messages">HoloNET API signals</a> are built on them.</li>
 <li><strong>Direct signals between apps.</strong> <code>GrantDirectSignalCapabilityAsync</code> and <code>SendDirectSignalAsync</code> send these.</li>
 </ul>
 <h2 id="the-admin-api">The admin API</h2>
